@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block title %}Mis Citas | TurnoPet{% endblock %}
+
+{% block head %}
+<style>
+    @media (max-width: 639px) {
+        .appointments-table-wrap {
+            overflow: visible !important;
+            border: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .appointments-table,
+        .appointments-table tbody,
+        .appointments-table tr,
+        .appointments-table td {
+            display: block;
+            width: 100%;
+        }
+
+        .appointments-table thead { display: none; }
+        .appointments-table tbody { display: grid; gap: .875rem; }
+
+        .appointments-table tr {
+            padding: .55rem .9rem;
+            border: 1px solid rgba(148, 163, 184, .25);
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 8px 22px rgba(15, 55, 66, .06);
+        }
+
+        .appointments-table td {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+            padding: .7rem 0;
+            overflow-wrap: anywhere;
+            text-align: right !important;
+        }
+
+        .appointments-table td:not(:last-child) {
+            border-bottom: 1px solid rgba(226, 232, 240, .8);
+        }
+
+        .appointments-table td::before {
+            flex: 0 0 38%;
+            color: #64748b;
+            content: attr(data-label);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .02em;
+            text-align: left;
+        }
+
+        .appointments-table td:last-child a { white-space: nowrap; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <div>
+
+        <h1 class="text-3xl font-extrabold text-ink">
+            Mis Citas
+        </h1>
+
+        <p class="mt-2 text-slate-600">
+            Consulta el estado de todas tus citas veterinarias.
+        </p>
+    </div>
+
+    {% if not citas %}
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-soft">
+
+        <div class="mb-4 text-5xl">
+            📭
+        </div>
+
+        <h2 class="text-xl font-bold text-slate-900">
+            No tienes citas registradas
+        </h2>
+
+        <p class="mt-2 text-slate-600">
+            Solicita una cita para comenzar.
+        </p>
+
+        <a
+           class="mt-4 inline-flex rounded-xl bg-pet-600 px-5 py-3 font-semibold text-white hover:bg-pet-700">
+
+            Solicitar cita
+
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="appointments-table-wrap overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-soft">
+
+        <table class="appointments-table w-full">
+
+            <thead>
+
+                <tr class="bg-slate-100">
+
+                    <th class="px-6 py-4 text-left">
+                        Radicado
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Servicio
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Mascota
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Estado
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Fecha y Hora
+                    </th>
+
+                    <th class="px-6 py-4 text-center">
+                        Acción
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for c in citas %}
+
+                <tr class="border-t hover:bg-slate-50">
+
+                    <td data-label="Radicado" class="px-6 py-4">
+                        #{{ c.radicado }}
+                    </td>
+
+                    <td data-label="Servicio" class="px-6 py-4">
+                        {{ c.tipo }}
+                    </td>
+
+                    <td data-label="Mascota" class="px-6 py-4">
+                        {{ c.mascota.nombre }}
+                    </td>
+
+                    <td data-label="Estado" class="px-6 py-4">
+
+                        {% if c.estado == 'Pendiente' %}
+
+                        <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">
+                            {{ c.estado }}
+                        </span>
+
+                        {% elif c.estado == 'Atendida' %}
+
+                        <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-700">
+                            {{ c.estado }}
+                        </span>
+
+                        {% elif c.estado == 'Cancelada' %}
+
+                        <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700">
+                            {{ c.estado }}
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td data-label="Fecha y hora" class="px-6 py-4">
+                        {{ c.fecha_cita | dateFormat }}
+                    </td>
+
+                    <td data-label="Acción" class="px-6 py-4 text-center">
+
+                        {% if c.estado == 'Pendiente' %}
+
+                        <a 
+                           href="{{ url_for('cancelar_cita', { id_cita: c.radicado }) }}"                        
+                           class="rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold text-white hover:bg-red-600"
+                           onclick="return confirm('¿Deseas cancelar esta cita?')">
+
+                            Cancelar
+
+                        </a>
+
+                        {% else %}
+
+                        <span class="text-slate-400">
+                            Sin acciones
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- Botón salir -->
+<div class="mt-6 flex justify-center">
+
+    <a
+        href="{{ url_for('dashboard_cliente') }}"
+         
+        class="rounded-xl bg-pet-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-pet-700">
+
+            Salir
+
+    </a>
+
+</div>
+
+{% endblock %}

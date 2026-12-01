@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block title %}Panel Doctor | TurnoPet{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <!-- Encabezado -->
+    <section>
+
+        <div class="flex flex-col gap-2">
+
+            <h1 class="text-4xl font-extrabold tracking-tight text-ink">
+                Bienvenido a TurnoPet
+            </h1>
+
+            <p class="text-lg text-slate-600">
+                Ayuda las macotas de tus clientes
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Panel principal -->
+    <section class="grid gap-6 lg:grid-cols-3">
+
+        <!-- Gestionar citas -->
+        <a href="{{ url_for('asignar_turnos') }}" class="group block self-start rounded-2xl bg-gradient-to-br from-pet-600 to-pet-700 p-6 text-white shadow-xl transition hover:scale-[1.02]">
+
+            <h3 class="mb-2 text-xl font-bold text-white">
+                Panel de Control
+            </h3>
+
+            <p class="mb-4 text-sm text-pet-50">
+                Gestiona y atiende a las mascotas que te necesitan.
+            </p>
+
+            <span class="inline-flex items-center gap-2 rounded-xl bg-white/20 px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-white/30">
+                Ir al panel
+                
+            </span>
+
+        </a>
+
+        <!-- Historiales Clínicos -->
+        <a href="{{ url_for('historiales_clinicos') }}" class="group block self-start rounded-2xl bg-gradient-to-br from-pet-600 to-pet-700 p-6 text-white shadow-xl transition hover:scale-[1.02]">
+
+
+            <h3 class="mb-2 text-xl font-bold text-white">
+                Historiales Clínicos
+            </h3>
+
+            <p class="mb-4 text-sm text-pet-50">
+                Consulta los historiales médicos y tratamientos registrados.
+            </p>
+
+            <span class="inline-flex items-center gap-2 rounded-xl bg-pet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pet-700">
+                Ver historiales
+            </span>
+        </a>
+
+
+        <!-- Última Atención -->
+        <div class="self-start rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+
+            <div class="mb-4 flex items-center gap-3">
+
+                <h4 class="text-lg font-bold text-slate-900">
+                    Última Gestión
+                </h4>
+
+            </div>
+
+            {% if ultimo_historial %}
+
+                <!-- Datos en 2 columnas x 2 filas -->
+                <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+
+                    <div>
+                        <p class="text-xs uppercase tracking-wide text-slate-400">
+                            Mascota
+                        </p>
+
+                        <p class="break-words text-sm font-semibold text-slate-800">
+                            {% if mascota_ultima_atencion %}
+                                {{ mascota_ultima_atencion.nombre }}
+                            {% else %}
+                                No disponible
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs uppercase tracking-wide text-slate-400">
+                            Veterinario
+                        </p>
+
+                        <p class="break-words text-sm font-semibold text-slate-800">
+                            {{ ultimo_historial.veterinario }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs uppercase tracking-wide text-slate-400">
+                            Diagnóstico
+                        </p>
+
+                        <p class="break-words text-sm font-semibold text-slate-800">
+                            {{ ultimo_historial.diagnostico }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs uppercase tracking-wide text-slate-400">
+                            Tratamiento
+                        </p>
+
+                        <p class="break-words text-sm font-semibold text-slate-800">
+                            {{ ultimo_historial.tratamiento }}
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Fecha abajo -->
+                <div class="mt-4 border-t border-slate-100 pt-3">
+                    <p class="text-xs uppercase tracking-wide text-slate-400">
+                        Fecha
+                    </p>
+
+                    <p class="text-sm font-semibold text-slate-800">
+                        {{ ultimo_historial.fecha_registro | dateFormat }}
+                    </p>
+                </div>
+
+            {% else %}
+
+                <p class="text-sm text-slate-500">
+                    No existen atenciones registradas.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <!-- Estadísticas -->
+    <div>
+        <h2 class="text-xl font-bold text-slate-900">Indicadores de Gestión</h2>
+        <p class="mt-1 text-sm text-slate-600">Seguimiento en tiempo real de citas e historiales clínicos.</p>
+    </div>
+    <section class="grid gap-4 md:grid-cols-3">
+
+        <!-- Pendientes -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+
+            <div class="mb-3 flex items-center justify-between">
+
+                <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">
+                    Pendientes
+                </span>
+
+            </div>
+
+            <p class="text-4xl font-extrabold text-slate-900">
+                {{ pendientes }}
+            </p>
+
+            <p class="mt-2 text-sm text-slate-600">
+                Citas pendientes de hoy
+            </p>
+
+        </div>
+
+        <!-- Atendidas -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+
+            <div class="mb-3 flex items-center justify-between">
+
+                <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-700">
+                    Atendidas
+                </span>
+
+            </div>
+
+            <p class="text-4xl font-extrabold text-slate-900">
+                {{ atendidas }}
+            </p>
+
+            <p class="mt-2 text-sm text-slate-600">
+                Citas atendidas hoy
+            </p>
+
+        </div>
+
+        <!-- Historiales -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+
+            <div class="mb-3 flex items-center justify-between">
+
+                <span class="rounded-full bg-pet-100 px-3 py-1 text-xs font-bold text-pet-700">
+                    Historiales
+                </span>
+
+            </div>
+
+            <p class="text-4xl font-extrabold text-slate-900">
+                {{ total_historiales }}
+            </p>
+
+            <p class="mt-2 text-sm text-slate-600">
+                Historiales registrados hoy
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Citas pendientes del día -->
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
+        <div class="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h2 class="text-xl font-bold text-slate-900">Proximas citas Pendientes</h2>
+            </div>
+            <a href="{{ url_for('asignar_turnos') }}" class="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-pet-700 transition hover:bg-pet-50">
+                Ver panel completo
+            </a>
+        </div>
+
+        {% if citas_pendientes_hoy and citas_pendientes_hoy.length %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-100 text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                    <tr>
+                        <th class="px-5 py-3">Radicado</th>
+                        <th class="px-5 py-3">Mascota</th>
+                        <th class="px-5 py-3">Propietario</th>
+                        <th class="px-5 py-3">Tipo</th>
+                        <th class="px-5 py-3">Fecha y hora</th>
+                        <th class="px-5 py-3 text-right">Acción</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for cita in citas_pendientes_hoy %}
+                    <tr class="hover:bg-slate-50">
+                        <td class="whitespace-nowrap px-5 py-4 font-semibold text-slate-700">#{{ cita.radicado }}</td>
+                        <td class="whitespace-nowrap px-5 py-4 font-semibold text-slate-900">{{ cita.mascota.nombre }}</td>
+                        <td class="whitespace-nowrap px-5 py-4 text-slate-700">{{ cita.cliente.nombres }} {{ cita.cliente.apellidos }}</td>
+                        <td class="whitespace-nowrap px-5 py-4 text-slate-700">{{ cita.tipo }}</td>
+                        <td class="whitespace-nowrap px-5 py-4 text-slate-700">{{ cita.fecha_cita | dateFormat }}</td>
+                        <td class="whitespace-nowrap px-5 py-4 text-right">
+                            <a href="{{ url_for('atender_cita', { id_cita: cita.radicado }) }}" class="inline-flex rounded-lg bg-pet-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-pet-700">Atender</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="p-6 text-sm text-slate-500">No hay citas veterinarias pendientes para hoy.</p>
+        {% endif %}
+    </section>
+
+</div>
+
+{% endblock %}

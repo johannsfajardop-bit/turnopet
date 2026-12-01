@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}Panel Veterinario | TurnoPet{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <div>
+
+        <h1 class="text-3xl font-extrabold text-ink">
+            Panel de Control Veterinario
+        </h1>
+
+        <p class="mt-2 text-slate-600">
+            Gestiona consultas generales y vacunaciones programadas.
+        </p>
+
+    </div>
+
+    <!-- Buscador por radicado -->
+    <form method="GET" action="{{ url_for('asignar_turnos') }}" class="flex flex-col gap-3 sm:flex-row sm:items-center">
+
+        <input type="text" name="radicado" value="{{ busqueda }}" inputmode="numeric" placeholder="Buscar por radicado (ej. 12)" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-pet-500 focus:outline-none focus:ring-2 focus:ring-pet-200 sm:max-w-xs">
+
+        <button type="submit" class="rounded-xl bg-pet-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-pet-700">
+            Buscar
+        </button>
+
+        {% if busqueda %}
+            <a href="{{ url_for('asignar_turnos') }}" class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-center text-sm font-semibold text-slate-600 transition hover:bg-slate-100">
+                Limpiar
+            </a>
+        {% endif %}
+
+    </form>
+
+    {% if datos_citas %}
+
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-soft">
+
+        <table class="w-full">
+
+            <thead>
+
+                <tr class="bg-slate-100">
+
+                    <th class="px-6 py-4 text-left">
+                        Radicado
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Mascota
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Dueño
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Teléfono
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Tipo de cita
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Fecha y Hora
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Estado
+                    </th>
+
+                    <th class="px-6 py-4 text-center">
+                        Acción
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for cita in datos_citas %}
+
+                <tr class="border-t hover:bg-slate-50">
+
+                    <td class="px-6 py-4">
+                        #{{ cita.radicado }}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        {{ cita.mascota }}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        {{ cita.dueno }}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        {{ cita.telefono }}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        {{ cita.tipo }}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        {{ cita.fecha_cita | dateFormat }}
+                    </td>
+
+                    <td class="px-6 py-4">
+
+                        {% if cita.estado == 'Pendiente' %}
+
+                        <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">
+                            Pendiente
+                        </span>
+
+                        {% elif cita.estado == 'Atendida' %}
+
+                        <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-700">
+                            Atendida
+                        </span>
+
+                        {% else %}
+
+                        <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700">
+                            Cancelada
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td class="px-6 py-4 text-center">
+
+                        {% if cita.estado == 'Pendiente' %}
+                            <a href="{{ url_for('atender_cita', { id_cita: cita.radicado }) }}" class="inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700">
+                                Atender Cita
+                            </a>
+                        {% else %}
+                            <span class="text-slate-300">—</span>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% elif busqueda %}
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-soft">
+
+        <div class="mb-4 text-5xl">
+            🔎
+        </div>
+
+        <h2 class="text-xl font-bold text-slate-900">
+            No se encontró el radicado #{{ busqueda }}
+        </h2>
+
+        <p class="mt-2 text-slate-600">
+            Verifica el número. Aquí solo aparecen consultas generales y vacunaciones.
+        </p>
+
+    </div>
+
+    {% else %}
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-soft">
+
+        <div class="mb-4 text-5xl">
+            📭
+        </div>
+
+        <h2 class="text-xl font-bold text-slate-900">
+            No hay citas médicas programadas
+        </h2>
+
+        <p class="mt-2 text-slate-600">
+            Las consultas generales y vacunaciones aparecerán aquí.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- Botón salir -->
+<div class="mt-6 flex justify-center">
+
+    <a
+        href="{{ url_for('dashboard_doctor') }}"
+         
+        class="rounded-xl bg-pet-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-pet-700">
+
+            Salir
+
+    </a>
+
+</div>
+
+{% endblock %}

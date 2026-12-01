@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Panel de Recepción | TurnoPet{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <section>
+        <p class="text-sm font-bold uppercase tracking-wide text-pet-700">Recepción</p>
+        <h1 class="mt-2 text-3xl font-extrabold text-ink">Panel de control</h1>
+        <p class="mt-2 text-slate-600">
+            Consulta las citas registradas o busca una por su radicado.
+        </p>
+    </section>
+
+    <form method="GET" action="/recepcionista/control"
+          class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <label for="radicado" class="sr-only">Buscar por radicado</label>
+        <input
+            id="radicado"
+            type="search"
+            name="radicado"
+            value="{{ busqueda }}"
+            inputmode="numeric"
+            placeholder="Buscar por radicado"
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm sm:max-w-sm"
+        >
+        <button type="submit"
+                class="rounded-xl bg-pet-600 px-5 py-3 text-sm font-semibold text-white">
+            Buscar cita
+        </button>
+        {% if busqueda %}
+        <a href="/recepcionista/control"
+           class="rounded-xl border border-slate-300 px-5 py-3 text-center text-sm font-semibold">
+            Ver todas
+        </a>
+        {% endif %}
+    </form>
+
+    <section class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-soft">
+        {% if datos_citas and datos_citas.length %}
+        <table class="w-full min-w-[700px] text-left text-sm">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+                <tr>
+                    <th class="px-5 py-4">Radicado</th>
+                    <th class="px-5 py-4">Mascota</th>
+                    <th class="px-5 py-4">Dueño</th>
+                    <th class="px-5 py-4">Teléfono</th>
+                    <th class="px-5 py-4">Tipo de cita</th>
+                    <th class="px-5 py-4">Fecha y hora</th>
+                    <th class="px-5 py-4">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cita in datos_citas %}
+                <tr class="border-t hover:bg-slate-50">
+                    <td class="px-5 py-4 font-bold">#{{ cita.radicado }}</td>
+                    <td class="px-5 py-4">{{ cita.mascota or 'No disponible' }}</td>
+                    <td class="px-5 py-4">{{ cita.dueno or 'No disponible' }}</td>
+                    <td class="px-5 py-4">{{ cita.telefono or '—' }}</td>
+                    <td class="px-5 py-4">{{ cita.tipo }}</td>
+                    <td class="px-5 py-4">{{ cita.fecha_cita | dateFormat }}</td>
+                    <td class="px-5 py-4">{{ cita.estado }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="p-10 text-center">
+            <h2 class="font-bold text-slate-900">
+                {% if busqueda %}No se encontró esa cita{% else %}Todavía no hay citas{% endif %}
+            </h2>
+            <p class="mt-2 text-sm text-slate-500">
+                {% if busqueda %}
+                    Verifica el número del radicado.
+                {% else %}
+                    Las citas aparecerán aquí cuando sean registradas.
+                {% endif %}
+            </p>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

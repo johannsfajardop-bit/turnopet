@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block title %}
+Historiales Clínicos
+{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <div>
+
+        <h1 class="text-3xl font-extrabold text-ink">
+            Historiales Clínicos
+        </h1>
+
+        <p class="mt-2 text-slate-600">
+            Consulta el historial médico de las mascotas.
+        </p>
+
+    </div>
+
+        <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+
+            <label class="mb-2 block font-semibold">
+                Buscar por radicado
+            </label>
+
+            <form method="GET" class="flex gap-3">
+
+                <input
+                    type="text"
+                    name="radicado"
+                    value="{{ radicado }}"
+                    placeholder="Ej: 4"
+                    class="flex-1 rounded-xl border border-slate-300 px-4 py-3">
+
+                <button
+                    type="submit"
+                    class="rounded-xl bg-pet-600 px-6 py-3 font-semibold text-white hover:bg-pet-700">
+
+                    Buscar
+
+                </button>
+
+            </form>
+
+        </div>
+
+        {% if not radicado %}
+    <!-- Buscar cliente -->
+
+    <form method="POST"
+          class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+
+        <label class="mb-2 block font-semibold">
+            Cédula del propietario
+        </label>
+
+        <div class="flex gap-3">
+
+            <input
+                type="text"
+                name="documento_id"
+                value="{{ documento_id }}"
+                class="flex-1 rounded-xl border border-slate-300 px-4 py-3"
+                placeholder="Ingrese la cédula">
+
+            <button
+                type="submit"
+                class="rounded-xl bg-pet-600 px-6 py-3 font-semibold text-white">
+
+                Buscar
+
+            </button>
+
+        </div>
+
+    </form>
+
+    {% endif %}
+
+    {% if mascotas %}
+
+    <form method="POST"
+          class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+
+        <label class="mb-2 block font-semibold">
+            Seleccionar mascota
+        </label>
+
+        <input
+            type="hidden"
+            name="documento_id"
+            value="{{ mascotas[0].documento_id }}">
+
+        <select
+            name="mascota_id"
+            onchange="this.form.submit()"
+            class="w-full rounded-xl border border-slate-300 px-4 py-3">
+
+            <option value="">
+                Selecciona una mascota
+            </option>
+
+            {% for mascota in mascotas %}
+
+            <option
+                value="{{ mascota.id_mascota }}"
+                {% if mascota_seleccionada and mascota.id_mascota == mascota_seleccionada.id_mascota %}
+                    selected
+                {% endif %}
+            >
+                {{ mascota.nombre }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </form>
+
+    {% endif %}
+
+    {% if historiales %}
+
+            <div class="space-y-4">
+
+                {% for historial in historiales %}
+
+                <div
+                    class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+
+        <div class="mb-4 flex items-center gap-3">
+
+            <span class="rounded-full bg-pet-100 px-3 py-1 text-xs font-bold text-pet-700">
+
+                Radicado #{{ historial.radicado }}
+
+            </span>
+
+            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
+
+                {{ historial.fecha_registro | dateFormat }}
+
+            </span>
+
+        </div>
+
+            <p class="font-bold text-slate-900">
+                Veterinario
+            </p>
+
+            <p class="mb-3 text-slate-700">
+                {{ historial.veterinario }}
+            </p>
+
+            <p class="font-bold text-slate-900">
+                Diagnóstico
+            </p>
+
+            <p class="mb-3 text-slate-700">
+                {{ historial.diagnostico }}
+            </p>
+
+            <p class="font-bold text-slate-900">
+                Tratamiento
+            </p>
+
+            <p class="mb-3 text-slate-700">
+                {{ historial.tratamiento }}
+            </p>
+
+            <p class="font-bold text-slate-900">
+                Observaciones
+            </p>
+
+            <p class="text-slate-700">
+                {{ historial.observaciones }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- Botón salir -->
+<div class="mt-6 flex justify-center">
+
+    <a
+        href="{{ url_for('dashboard_doctor') }}"
+         
+        class="rounded-xl bg-pet-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-pet-700">
+
+            Salir
+
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Mascota | TurnoPet{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl">
+
+    <!-- Encabezado -->
+    <div class="mb-10">
+        <h1 class="text-3xl font-extrabold text-ink">Registrar una Nueva Mascota</h1>
+        <p class="mt-2 text-slate-600">
+            Completa el formulario para agregar a tu mascota. Necesitaremos esta información para futuras consultas.
+        </p>
+    </div>
+
+    <!-- Formulario -->
+    <form method="POST" class="space-y-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-soft">
+
+        <!-- Nombre -->
+        <div>
+            <label for="nombre" class="mb-2 block text-sm font-semibold text-slate-700">
+                Nombre de la mascota
+            </label>
+            <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                required
+                placeholder="Ej: Mimi, Rex, Luna"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-pet-500 focus:bg-white focus:ring-4 focus:ring-pet-100"
+            >
+            <p class="mt-1 text-xs text-slate-500">El nombre que usarás para identificar a tu mascota</p>
+        </div>
+
+        <!-- Grid: Edad y Especie -->
+        <div class="grid gap-6 md:grid-cols-2">
+            <!-- Edad -->
+            <div>
+                <label for="edad" class="mb-2 block text-sm font-semibold text-slate-700">
+                    Edad (años)
+                </label>
+                <input
+                    id="edad"
+                    name="edad"
+                    type="number"
+                    min="0"
+                    max="50"
+                    required
+                    placeholder="Ej: 3"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-pet-500 focus:bg-white focus:ring-4 focus:ring-pet-100"
+                >
+            </div>
+
+            <!-- Especie -->
+            <div>
+                <label for="especie" class="mb-2 block text-sm font-semibold text-slate-700">
+                    Especie
+                </label>
+                <select
+                    id="especie"
+                    name="especie"
+                    required
+                    class="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-pet-500 focus:bg-white focus:ring-4 focus:ring-pet-100"
+                >
+                    <option value="">Selecciona una especie</option>
+                    <option value="Perro">🐕 Perro</option>
+                    <option value="Gato">🐱 Gato</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Raza -->
+        <div>
+            <label for="raza" class="mb-2 block text-sm font-semibold text-slate-700">
+                Raza
+            </label>
+            <input
+                id="raza"
+                name="raza"
+                type="text"
+                required
+                placeholder="Ej: Gato Persa, Pastor Alemán, Conejo Angora"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-pet-500 focus:bg-white focus:ring-4 focus:ring-pet-100"
+            >
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="flex gap-3 pt-4">
+            <button
+                type="submit"
+                class="group flex flex-1 items-center justify-center gap-2 rounded-xl bg-pet-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-pet-600/20 transition hover:-translate-y-0.5 hover:bg-pet-700 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-pet-200 active:translate-y-0"
+            >
+                <span>Registrar mascota</span>
+            </button>
+
+            <a href="{{ url_for('dashboard_cliente') }}"
+               class="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-soft transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-pet-100">
+                Cancelar
+            </a>
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

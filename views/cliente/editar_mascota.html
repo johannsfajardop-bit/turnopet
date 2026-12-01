@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}
+Editar Mascota
+{% endblock %}
+
+{% block content %}
+
+<div class="mx-auto max-w-3xl">
+
+    <h1 class="mb-6 text-3xl font-extrabold text-ink">
+        Editar Mascota
+    </h1>
+
+    <form method="POST"
+          class="space-y-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-soft">
+
+        <input
+            type="text"
+            name="nombre"
+            value="{{ mascota.nombre }}"
+            required
+            class="w-full rounded-xl border px-4 py-3">
+
+        <input
+            type="number"
+            name="edad"
+            value="{{ mascota.edad }}"
+            required
+            class="w-full rounded-xl border px-4 py-3">
+
+        <input
+            type="text"
+            name="especie"
+            value="{{ mascota.especie }}"
+            required
+            class="w-full rounded-xl border px-4 py-3">
+
+        <input
+            type="text"
+            name="raza"
+            value="{{ mascota.raza }}"
+            required
+            class="w-full rounded-xl border px-4 py-3">
+
+        <button
+            type="submit"
+            class="w-full rounded-xl bg-pet-600 py-3 font-bold text-white">
+
+            Guardar Cambios
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}
+Registro | TurnoPet
+{% endblock %}
+
+{% block content %}
+
+<div class="mx-auto max-w-2xl">
+
+    <div class="mb-8">
+
+        <h1 class="text-3xl font-extrabold text-ink">
+            Crear Cuenta
+        </h1>
+
+        <p class="mt-2 text-slate-600">
+            Completa los siguientes datos para registrarte.
+        </p>
+
+    </div>
+
+        <form method="POST"
+        class="space-y-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-soft">
+
+        <!-- Fila 1 -->
+        <div class="grid gap-6 md:grid-cols-2">
+
+            <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">
+                    Cédula
+                </label>
+
+                <input
+                    type="text"
+                    id="documento_id"
+                    name="documento_id"
+                    required
+                    oninput="document.getElementById('usuario').value=this.value"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">
+                    Nombres
+                </label>
+
+                <input
+                    type="text"
+                    name="nombres"
+                    required
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3">
+            </div>
+
+        </div>
+
+        <!-- Fila 2 -->
+        <div class="grid gap-6 md:grid-cols-2">
+
+            <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">
+                    Apellidos
+                </label>
+
+                <input
+                    type="text"
+                    name="apellidos"
+                    required
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">
+                    Celular
+                </label>
+
+                <input
+                    type="text"
+                    name="numero_cel"
+                    required
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3">
+            </div>
+
+        </div>
+
+        <!-- Correo -->
+        <div>
+
+            <label class="mb-2 block text-sm font-semibold text-slate-700">
+                Correo
+            </label>
+
+            <input
+                type="email"
+                name="correo"
+                required
+                class="w-full rounded-xl border border-slate-300 px-4 py-3">
+
+        </div>
+
+        <!-- Separación -->
+        <div class="pt-4 border-t border-slate-200">
+
+            <div class="grid gap-6 md:grid-cols-2">
+
+                <!-- Usuario -->
+                <div>
+
+                    <label class="mb-2 block text-sm font-semibold text-slate-700">
+                        Usuario
+                    </label>
+
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        readonly
+                        class="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3">
+
+                </div>
+
+                <!-- Contraseña -->
+                <div>
+
+                    <label class="mb-2 block text-sm font-semibold text-slate-700">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        name="contrasena"
+                        required
+                        class="w-full rounded-xl border border-slate-300 px-4 py-3">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Botón principal -->
+        <button
+            type="submit"
+            class="w-full rounded-xl bg-pet-600 py-3 font-bold text-white transition hover:bg-pet-700">
+
+            Registrarse
+
+        </button>
+
+        <!-- Volver -->
+        <a
+            href="{{ url_for('login') }}"
+            class="flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white py-3 font-semibold text-slate-700 transition hover:bg-slate-50">
+
+            Volver
+
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

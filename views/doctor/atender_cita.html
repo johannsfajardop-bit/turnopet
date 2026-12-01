@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}
+Atender Cita
+{% endblock %}
+
+{% block content %}
+
+<div class="mx-auto max-w-5xl">
+
+    <h1 class="mb-6 text-3xl font-extrabold text-ink">
+        Atender Cita
+    </h1>
+
+    <!-- Resumen del paciente -->
+    <div class="mb-6 rounded-2xl border border-pet-200 bg-pet-50 p-6">
+
+        <h2 class="mb-4 text-xl font-bold text-pet-800">
+            Información del Paciente
+        </h2>
+
+        <div class="grid gap-4 md:grid-cols-2">
+
+            <div>
+                <p class="text-sm text-slate-500">Mascota</p>
+                <p class="font-semibold text-slate-900">
+                    {{ cita.mascota.nombre }}
+                </p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-500">Tipo de cita</p>
+                <p class="font-semibold text-slate-900">
+                    {{ cita.tipo }}
+                </p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-500">Propietario</p>
+                <p class="font-semibold text-slate-900">
+                    {{ cliente.nombres }} {{ cliente.apellidos }}
+                </p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-500">Documento</p>
+                <p class="font-semibold text-slate-900">
+                    {{ cliente.documento_id }}
+                </p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-500">Teléfono</p>
+                <p class="font-semibold text-slate-900">
+                    {{ cliente.numero_cel }}
+                </p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-500">Correo</p>
+                <p class="font-semibold text-slate-900">
+                    {{ cliente.correo }}
+                </p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-500">Fecha de cita</p>
+                <p class="font-semibold text-slate-900">
+                    {{ cita.fecha_cita | dateFormat }}
+                </p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-500">Radicado</p>
+                <p class="font-semibold text-slate-900">
+                    #{{ cita.radicado }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Formulario clínico -->
+    <form method="POST"
+          class="space-y-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-soft">
+
+        <div>
+
+            <label class="mb-2 block font-semibold">
+                Diagnóstico
+            </label>
+
+            <textarea
+                name="diagnostico"
+                rows="4"
+                required
+                class="w-full rounded-xl border border-slate-300 p-3"></textarea>
+
+        </div>
+
+        <div>
+
+            <label class="mb-2 block font-semibold">
+                Tratamiento
+            </label>
+
+            <textarea
+                name="tratamiento"
+                rows="4"
+                required
+                class="w-full rounded-xl border border-slate-300 p-3"></textarea>
+
+        </div>
+
+        <div>
+
+            <label class="mb-2 block font-semibold">
+                Observaciones
+            </label>
+
+            <textarea
+                name="observaciones"
+                rows="4"
+                class="w-full rounded-xl border border-slate-300 p-3"></textarea>
+
+        </div>
+
+        <div class="flex gap-4">
+
+            <button
+                type="submit"
+                class="flex-1 rounded-xl bg-pet-600 py-3 font-bold text-white transition hover:bg-pet-700">
+
+                Finalizar Atención
+
+            </button>
+
+            <a
+                href="{{ url_for('dashboard_doctor') }}"
+                class="flex items-center justify-center gap-2 rounded-xl bg-slate-200 px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-300">
+
+                Salir
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

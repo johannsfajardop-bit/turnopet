@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}TurnoPet{% endblock %}</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración visual de TurnoPet -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pet: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a'
+                        },
+                        ink: '#16324F'
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px rgba(15, 118, 110, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: light;
+            --pet-forest: #0f766e;
+            --pet-deep: #134e4a;
+            --pet-ink: #16324f;
+            --pet-line: rgba(148, 163, 184, .2);
+            --pet-shadow: 0 18px 45px rgba(15, 55, 66, .08);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+            color: #243746;
+            background:
+                radial-gradient(ellipse at 8% 0%, rgba(153, 246, 228, .23), transparent 32rem),
+                radial-gradient(ellipse at 100% 25%, rgba(219, 234, 254, .24), transparent 30rem),
+                #f7faf9 !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.paw-background {
+            background-color: #f7faf9 !important;
+            background-image:
+                radial-gradient(ellipse at 6% 3%, rgba(153, 246, 228, .28), transparent 34rem),
+                radial-gradient(ellipse at 98% 88%, rgba(191, 219, 254, .22), transparent 32rem),
+                url('/static/img/paw-pattern.svg') !important;
+            background-size: auto, auto, 160px 160px !important;
+            background-repeat: no-repeat, no-repeat, repeat !important;
+        }
+
+        ::selection { color: #fff; background: var(--pet-forest); }
+
+        .site-header {
+            background: rgba(255, 255, 255, .88) !important;
+            border-color: rgba(148, 163, 184, .18) !important;
+            box-shadow: 0 5px 24px rgba(15, 55, 66, .035);
+            backdrop-filter: blur(18px);
+        }
+
+        .site-header nav { min-height: 76px; }
+
+        .brand-mark {
+            background: linear-gradient(145deg, #ffffff, #f0fdfa) !important;
+            border: 1px solid rgba(13, 148, 136, .12);
+            box-shadow: 0 7px 17px rgba(15, 55, 66, .1) !important;
+        }
+
+        .mobile-menu-toggle { list-style: none; }
+        .mobile-menu-toggle::-webkit-details-marker { display: none; }
+
+        .site-header nav a { transition: color .2s ease, background-color .2s ease, transform .2s ease; }
+        .site-header nav a:hover { transform: translateY(-1px); }
+
+        .site-main {
+            flex: 1;
+            width: 100%;
+            animation: page-enter .35s ease both;
+        }
+
+        body.login-layout {
+            width: 100%;
+            height: 100vh;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        body.login-layout .site-header,
+        body.login-layout .site-footer { display: none !important; }
+
+        body.login-layout .site-main {
+            display: flex;
+            flex: 1 1 auto;
+            width: 100%;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .login-shell { display: flex; width: 100%; min-height: 100vh !important; padding: 0 !important; }
+
+        .login-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            width: 100%;
+            max-width: none !important;
+            min-height: 100vh !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .login-art {
+            display: flex;
+            min-height: 100vh !important;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-brand-content {
+            min-height: 100vh !important;
+            padding: clamp(2rem, 6vw, 6rem) !important;
+        }
+
+        .login-form-panel {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(2rem, 7vw, 7rem) !important;
+        }
+
+        .login-form-panel > div { width: min(100%, 30rem); margin: 0 auto; }
+
+        .login-flash {
+            position: fixed;
+            z-index: 100;
+            top: 1rem;
+            left: 50%;
+            width: min(calc(100% - 2rem), 38rem);
+            transform: translateX(-50%);
+        }
+
+        @media (max-width: 767px) {
+            body.login-layout { height: auto; min-height: 100vh; min-height: 100svh; overflow-y: auto; }
+            body.login-layout .site-main { min-height: 100vh; min-height: 100svh; }
+            .login-shell, .login-card { min-height: 100vh !important; min-height: 100svh !important; }
+            .login-card { grid-template-columns: minmax(0, 1fr); }
+            .login-art { min-height: 34vh !important; min-height: 34svh !important; max-height: 280px; }
+            .login-brand-content {
+                min-height: 34vh !important;
+                min-height: 34svh !important;
+                flex-direction: row;
+                gap: 1rem;
+                padding: 1.25rem !important;
+            }
+            .login-brand-content img { max-width: clamp(100px, 28vw, 150px); }
+            .login-brand-content > div { text-align: left; }
+            .login-brand-content h2 { font-size: 1.1rem; }
+            .login-brand-content p { font-size: .78rem; line-height: 1.4; }
+            .login-form-panel { min-height: 66vh; min-height: 66svh; padding: clamp(1.5rem, 7vw, 2.5rem) !important; }
+        }
+
+        @media (max-height: 680px) and (min-width: 768px) {
+            body.login-layout { height: auto; min-height: 100vh; overflow-y: auto; }
+            .login-card, .login-art, .login-brand-content, .login-form-panel { min-height: 680px !important; }
+        }
+
+        @media (min-width: 768px) {
+            body.login-layout {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+            }
+
+            body.login-layout .site-footer { display: block !important; }
+
+            body.login-layout .site-main {
+                display: block;
+                flex: 1 0 auto;
+                width: 100%;
+                max-width: 80rem !important;
+                margin: 0 auto !important;
+                padding: 2rem 1.5rem 1rem !important;
+            }
+
+            .login-shell {
+                min-height: calc(100vh - 190px) !important;
+                align-items: center;
+                justify-content: center;
+                padding: 2rem 0 !important;
+            }
+
+            .login-card {
+                width: 100%;
+                max-width: 65rem !important;
+                height: 38rem;
+                min-height: 0 !important;
+                border: 1px solid rgba(148, 163, 184, .24) !important;
+                border-radius: 1.5rem !important;
+                box-shadow: 0 24px 70px rgba(15, 55, 66, .13) !important;
+            }
+
+            .login-art { height: 100%; min-height: 0 !important; }
+            .login-brand-content { height: 100%; min-height: 0 !important; padding: 2rem !important; }
+            .login-form-panel { height: 100%; min-height: 0 !important; padding: 1.5rem clamp(1.5rem, 4vw, 3rem) !important; }
+            .login-form-panel .mb-8 { margin-bottom: 1.25rem !important; }
+            .login-form-panel .mt-8 { margin-top: 1.25rem !important; }
+        }
+
+        @keyframes page-enter {
+            from { opacity: 0; transform: translateY(7px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .site-main h1 { color: var(--pet-ink); letter-spacing: -.035em; }
+
+        .site-main [class*="rounded-2xl"][class*="bg-white"] {
+            border-color: var(--pet-line) !important;
+            box-shadow: var(--pet-shadow);
+        }
+
+        .site-main a[href] { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+        .site-main a.group:hover { transform: translateY(-3px); }
+
+        .site-main input:not([type="checkbox"]):not([type="radio"]),
+        .site-main select,
+        .site-main textarea {
+            border-color: rgba(148, 163, 184, .42);
+            border-radius: 14px;
+            transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+        }
+
+        .site-main input:focus,
+        .site-main select:focus,
+        .site-main textarea:focus {
+            border-color: #14b8a6 !important;
+            box-shadow: 0 0 0 4px rgba(20, 184, 166, .13) !important;
+            outline: none;
+        }
+
+        .site-main button[type="submit"] {
+            box-shadow: 0 8px 18px rgba(13, 148, 136, .16);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+        }
+
+        .site-main button[type="submit"]:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 11px 24px rgba(13, 148, 136, .22);
+            filter: saturate(1.08);
+        }
+
+        .site-main table thead th { font-weight: 700; letter-spacing: .035em; }
+        .site-main table tbody tr { transition: background-color .18s ease; }
+
+        .flash-message {
+            border: 1px solid rgba(13, 148, 136, .16);
+            border-radius: 16px;
+            background: rgba(240, 253, 250, .94);
+            color: #115e59;
+            box-shadow: 0 8px 22px rgba(15, 55, 66, .05);
+        }
+
+        .flash-message.flash-error {
+            border-color: rgba(225, 29, 72, .16);
+            background: rgba(255, 241, 242, .96);
+            color: #9f1239;
+        }
+
+        .site-footer {
+            border-color: rgba(148, 163, 184, .2) !important;
+            background: rgba(255, 255, 255, .72) !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800 {% if currentEndpoint == 'login' %}login-layout{% endif %}{% if currentEndpoint == 'login' or session.user_id %} paw-background{% endif %}">
+
+    <!-- Barra de navegación -->
+    {% if session.user_id %}
+    <header class="site-header sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+
+            <!-- Menú móvil de cliente y logo -->
+            <div class="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
+                {% if session.tipo == 'cliente' %}
+                <details class="relative md:hidden">
+                    <summary class="mobile-menu-toggle flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-pet-50 hover:text-pet-700 focus:outline-none focus:ring-2 focus:ring-pet-400" aria-label="Abrir menú de navegación" title="Menú">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </summary>
+                    <div class="absolute left-0 top-full z-50 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+                        <a href="{{ url_for('dashboard_cliente') }}" class="block rounded-xl px-4 py-3 text-sm font-semibold {% if currentEndpoint == 'dashboard_cliente' %}bg-pet-50 text-pet-700{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Inicio</a>
+                        <a href="{{ url_for('mis_mascotas') }}" class="block rounded-xl px-4 py-3 text-sm font-semibold {% if currentEndpoint == 'mis_mascotas' %}bg-pet-50 text-pet-700{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Mi mascota</a>
+                        <a href="/cliente/historiales" class="block rounded-xl px-4 py-3 text-sm font-semibold {% if currentEndpoint == 'historiales_cliente' %}bg-pet-50 text-pet-700{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Historiales clínicos</a>
+                        <a href="{{ url_for('pedir_consulta') }}" class="block rounded-xl px-4 py-3 text-sm font-semibold {% if currentEndpoint == 'pedir_consulta' %}bg-pet-50 text-pet-700{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Solicitar cita</a>
+                        <a href="{{ url_for('citas_asignadas') }}" class="block rounded-xl px-4 py-3 text-sm font-semibold {% if currentEndpoint == 'citas_asignadas' %}bg-pet-50 text-pet-700{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Mis citas</a>
+                        <a href="{{ url_for('mi_perfil') }}" class="block rounded-xl px-4 py-3 text-sm font-semibold {% if currentEndpoint == 'mi_perfil' %}bg-pet-50 text-pet-700{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Mi perfil</a>
+                    </div>
+                </details>
+                {% endif %}
+
+                <a href="{% if session.tipo == 'cliente' %}{{ url_for('dashboard_cliente') }}{% elif session.tipo == 'recepcionista' %}{{ url_for('dashboard_recepcionista') }}{% else %}{{ url_for('dashboard_doctor') }}{% endif %}"
+                   class="flex items-center gap-2 sm:gap-3">
+                    <div class="brand-mark flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl shadow-sm sm:h-14 sm:w-14">
+                        <img
+                            src="{{ static_url('img/logo_turnopet_header.webp') }}"
+                            alt="Logo de Turnopet"
+                            class="h-full w-full object-contain p-0.5"
+                        >
+                    </div>
+
+                    <div>
+                        <span class="block text-lg font-extrabold tracking-tight text-ink">TurnoPet</span>
+                        <span class="hidden text-xs font-medium text-slate-500 sm:block">
+                            Gestión veterinaria
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navegación escritorio -->
+             <!-- CLIENTE -->
+            <div class="hidden items-center gap-2 md:flex">
+                {% if session.tipo == 'cliente' %}
+                    <a href="{{ url_for('dashboard_cliente') }}"
+                    class="rounded-xl px-4 py-2 text-sm font-semibold transition
+                    {% if currentEndpoint == '/cliente' %}
+                        bg-pet-600 text-white
+                    {% else %}
+                        text-slate-600 hover:bg-pet-50 hover:text-pet-700
+                    {% endif %}">
+                        Inicio
+                    </a>
+
+                    <a 
+                    href="{{ url_for('mis_mascotas') }}"
+                    class="rounded-xl px-4 py-2 text-sm font-semibold transition
+                    {% if currentEndpoint == '/cliente/mascotas' or currentEndpoint == '/cliente/mascotas/editar' %}
+                        bg-pet-600 text-white
+                    {% else %}
+                        text-slate-600 hover:bg-pet-50 hover:text-pet-700
+                    {% endif %}">
+                        Mis mascotas
+                    </a>
+
+                    <a 
+                    href="{{ url_for('pedir_consulta') }}"
+                    class="rounded-xl px-4 py-2 text-sm font-semibold transition
+                    {% if currentEndpoint == '/cliente/consulta' %}
+                        bg-pet-600 text-white
+                    {% else %}
+                        text-slate-600 hover:bg-pet-50 hover:text-pet-700
+                    {% endif %}">
+                        Solicitar cita
+                    </a>
+
+                {% elif session.tipo == 'peluqueria' %}
+
+                    <a href="/peluqueria"
+                    class="rounded-xl px-4 py-2 text-sm font-semibold transition
+                    {% if currentEndpoint == '/cliente/citas' %}
+                        bg-pet-600 text-white
+                    {% else %}
+                        text-slate-600 hover:bg-pet-50 hover:text-pet-700
+                    {% endif %}">
+                        Mis citas
+                    </a>
+
+
+                {% elif session.tipo == 'recepcionista' %}
+
+                    <a href="{{ url_for('dashboard_recepcionista') }}"
+                    class="rounded-xl px-4 py-2 text-sm font-semibold transition
+                    {% if currentEndpoint == 'control_recepcionista' %}
+                        bg-pet-600 text-white
+                    {% else %}
+                        text-slate-600 hover:bg-pet-50 hover:text-pet-700
+                    {% endif %}">
+                        Panel de Control
+                    </a>
+
+                {% else %}
+                    <a href="{{ url_for('dashboard_doctor') }}"
+                       class="rounded-xl px-4 py-2 text-sm font-semibold transition
+                    {% if currentEndpoint == '/doctor' %}
+                        bg-pet-600 text-white
+                    {% else %}
+                        text-slate-600 hover:bg-pet-50 hover:text-pet-700
+                    {% endif %}">
+                        Inicio
+                    </a>
+
+                    <a href="{{ url_for('asignar_turnos') }}"
+                       class="rounded-xl px-4 py-2 text-sm font-semibold transition
+                    {% if currentEndpoint == '/doctor/asignar' %}
+                        bg-pet-600 text-white
+                    {% else %}
+                        text-slate-600 hover:bg-pet-50 hover:text-pet-700
+                    {% endif %}">
+                        Panel de Control
+                    </a>
+
+                    <a href="{{ url_for('historiales_clinicos') }}"
+                        class="rounded-xl px-4 py-2 text-sm font-semibold transition
+                    {% if currentEndpoint == '/doctor/historiales' %}
+                        bg-pet-600 text-white
+                    {% else %}
+                        text-slate-600 hover:bg-pet-50 hover:text-pet-700
+                    {% endif %}">
+                        Historiales Clínicos
+                    </a>
+
+                {% endif %}
+
+                <div class="ml-2 h-7 w-px bg-slate-200"></div>
+
+                <a href="{{ url_for('logout') }}"
+                   class="rounded-xl px-4 py-2 text-sm font-semibold text-rose-600 transition hover:bg-rose-50">
+                    Cerrar sesión
+                </a>
+            </div>
+
+            <!-- Indicador de usuario en móvil -->
+            <div class="flex items-center gap-2 md:hidden">
+                <span class="hidden rounded-full bg-pet-50 px-3 py-1 text-xs font-bold capitalize text-pet-700 sm:inline-flex">
+                    {{ session.tipo }}
+                </span>
+
+                <a href="{{ url_for('logout') }}"
+                   class="rounded-xl p-2 text-rose-600 transition hover:bg-rose-50"
+                   aria-label="Cerrar sesión">
+                    Cerrar sesión
+                </a>
+            </div>
+        </nav>
+    </header>
+    {% endif %}
+
+    <!-- Mensajes flash -->
+    <div class="{% if currentEndpoint == 'login' %}login-flash{% else %}mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8{% endif %}">
+        {% set msgs = flashMessages %}
+            {% if msgs %}
+                <div class="space-y-3">
+                    {% for m in msgs %}
+                        <div class="flash-message flex items-center gap-3 rounded-2xl border border-pet-200 bg-pet-50 px-4 py-3 text-sm font-medium text-pet-800 shadow-sm {% if m.type == 'error' %}flash-error{% endif %}">
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-pet-600 text-white">
+                                ✓
+                            </span>
+                            <span>{% if m.message %}{{ m.message }}{% else %}{{ m }}{% endif %}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        
+    </div>
+
+    <!-- Contenido de cada página -->
+    <main class="site-main mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="site-footer mt-auto border-t border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+            <p>© 2026 TurnoPet · Gestión inteligente para atención veterinaria</p>
+            <p class="font-medium text-pet-700">🐾 Cuidamos a quienes te acompañan</p>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
