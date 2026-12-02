@@ -220,10 +220,8 @@ TurnoPet tuvo una primera implementación desarrollada en Flask (Python) durante
 
 ## Futuras mejoras
 
-- Recordatorios automáticos de citas programadas.
 - Recuperación de contraseña mediante correo electrónico.
 - Dashboard administrativo con métricas e indicadores.
-- Gestión de vacunación y tratamientos.
 - Historial médico avanzado con adjuntos.
 - API REST para integraciones futuras.
 
