@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="docs/images/logo_turnopet.png" alt="Logo TurnoPet" width="250">
+  <img src="./docs/images/logo_turnopet.png" alt="Logo TurnoPet" width="250"/>
 </p>
 
 # TurnoPet
@@ -84,16 +84,14 @@ El proyecto utiliza una arquitectura modular basada en Express.js, permitiendo u
 ## Capturas del sistema
 
 ### Inicio de sesión
-
-docs/images/login.png
+![Pantalla de inicio de sesión](docs/images/login.png)
 
 ### Panel del cliente
-
-docs/images/dashboard-cliente.png
+![Panel del cliente](docs/images/dashboard-cliente.png)
 
 ### Panel del veterinario
+![Panel del veterinario](docs/images/dashboard-veterinario.png)
 
-docs/images/dashboard-veterinario.png
 
 ---
 
@@ -196,7 +194,7 @@ Toda la información se encuentra estructurada para garantizar la correcta relac
 
 La documentación funcional y técnica completa del proyecto se encuentra disponible en:
 
-**docs/turnopet_documentacion.docx**
+[Ver o descargar documentación en PDF](docs/turnopet_documentacion.docx)
 
 Incluye:
 
@@ -214,7 +212,9 @@ Incluye:
 
 ## Evolución del proyecto
 
-TurnoPet tuvo una primera implementación desarrollada en Flask (Python) durante las etapas iniciales del proyecto. Posteriormente fue migrado a Node.js y Express.js para facilitar el mantenimiento y la evolución de la plataforma utilizando JavaScript de manera unificada en el frontend y backend.
+TurnoPet tuvo una primera implementación desarrollada en Flask (Python) durante las etapas iniciales del proyecto.
+
+Posteriormente fue migrado a Node.js y Express.js para facilitar el mantenimiento, la escalabilidad y la evolución de la plataforma utilizando JavaScript de manera unificada tanto en el frontend como en el backend.
 
 ---
 
