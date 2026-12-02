@@ -1,226 +1,244 @@
-# TurnoPet — Migración Flask → Node.js
 
-Este proyecto migra la versión de TurnoPet entregada en Python/Flask a:
+<p align="center">
+  <img src="docs/images/logo_turnopet.png" alt="Logo TurnoPet" width="250">
+</p>
+
+# TurnoPet
+
+Sistema web para la gestión integral de citas veterinarias, diseñado para optimizar la atención entre propietarios de mascotas, veterinarios y personal administrativo.
+
+TurnoPet centraliza la programación de consultas, la administración de historiales clínicos y la gestión de mascotas mediante una plataforma intuitiva y organizada.
+
+---
+
+## Características principales
+
+- Registro e inicio de sesión de usuarios.
+- Gestión de mascotas.
+- Agendamiento de citas veterinarias.
+- Consulta de disponibilidad de horarios.
+- Historial clínico de mascotas.
+- Gestión de usuarios según roles.
+- Panel para clientes.
+- Panel para veterinarios.
+- Panel para recepcionistas.
+- Administración de citas y seguimientos.
+- Envío automático de correos electrónicos al registrar una mascota.
+- Notificación por correo cuando un cliente solicita una cita.
+- Notificación por correo cuando una cita es cancelada.
+- Notificación por correo cuando una mascota es atendida por un veterinario.
+
+---
+
+## Arquitectura del proyecto
+
+```text
+turnopet/
+│
+├── config/
+├── docs/
+│   ├── images/
+│   └── turnopet_documentacion.docx
+├── middleware/
+├── models/
+├── public/
+├── routes/
+├── utils/
+├── views/
+│
+├── package.json
+├── package-lock.json
+├── server.js
+└── veterinaria2_0.sql
+```
+
+El proyecto utiliza una arquitectura modular basada en Express.js, permitiendo una separación clara entre la lógica de negocio, enrutamiento, modelos de datos y presentación.
+
+---
+
+## Roles del sistema
+
+### Cliente
+
+- Registrar mascotas.
+- Gestionar información personal.
+- Solicitar citas.
+- Consultar historial de citas.
+- Consultar historial clínico.
+
+### Veterinario
+
+- Consultar agenda asignada.
+- Registrar diagnósticos.
+- Actualizar historiales clínicos.
+- Consultar información de pacientes.
+
+### Recepcionista
+
+- Gestionar agenda general.
+- Consultar citas programadas.
+- Apoyar la administración del sistema.
+
+---
+
+## Capturas del sistema
+
+### Inicio de sesión
+
+docs/images/login.png
+
+### Panel del cliente
+
+docs/images/dashboard-cliente.png
+
+### Panel del veterinario
+
+docs/images/dashboard-veterinario.png
+
+---
+
+## Tecnologías utilizadas
+
+### Backend
 
 - Node.js
-- Express
-- Sequelize
-- MariaDB/MySQL
-- Nunjucks
-- express-session
+- Express.js
+- Sequelize ORM
+- MySQL / MariaDB
 - bcryptjs
-- Tailwind CSS por CDN
+- dotenv
 
-La base de datos que utiliza es `veterinaria2.0`.
+### Frontend
 
-## 1. Requisitos
+- HTML5
+- CSS3
+- JavaScript
+- Nunjucks
+- Tailwind CSS
 
-Instalar:
+### Herramientas
 
-- Node.js 18 o superior
-- MariaDB/XAMPP
-- phpMyAdmin (opcional, para administrar la BD)
+- Git
+- GitHub
+- Visual Studio Code
 
-Comprobar Node:
+---
+
+## Instalación
+
+### 1. Clonar el repositorio
 
 ```bash
-node -v
-npm -v
+git clone https://github.com/johannsfajardop-bit/turnopet.git
+cd turnopet
 ```
 
-## 2. Base de datos
-
-El proyecto incluye `veterinaria2_0.sql`.
-
-Si todavía no tienes la base:
-
-1. Inicia Apache y MySQL/MariaDB en XAMPP.
-2. Entra a phpMyAdmin.
-3. Crea/importa la base `veterinaria2.0`.
-4. Importa `veterinaria2_0.sql`.
-
-Si ya tienes la base con los datos reales de TurnoPet, NO necesitas ejecutar el SQL nuevamente.
-
-## 3. Configuración
-
-Copia:
-
-`.env.example`
-
-como:
-
-`.env`
-
-Y revisa:
-
-```env
-PORT=3000
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_NAME=veterinaria2.0
-DB_USER=root
-DB_PASSWORD=
-SESSION_SECRET=turnopet_cambia_esta_clave
-```
-
-Si tu MariaDB tiene contraseña para `root`, escríbela en `DB_PASSWORD`.
-
-## 4. Instalar dependencias
-
-Desde la carpeta del proyecto:
+### 2. Instalar dependencias
 
 ```bash
 npm install
 ```
 
-## 5. Ejecutar
+### 3. Configurar variables de entorno
 
-Para desarrollo:
+Crear un archivo `.env` en la raíz del proyecto:
 
-```bash
-npm run dev
+```env
+DB_HOST=localhost
+DB_USER=usuario
+DB_PASSWORD=contraseña
+DB_NAME=turnopet
+PORT=3000
+SESSION_SECRET=mi_clave_secreta
 ```
 
-O directamente:
+### 4. Importar la base de datos
+
+Importar el archivo:
+
+```text
+veterinaria2_0.sql
+```
+
+en MySQL o MariaDB.
+
+### 5. Ejecutar la aplicación
 
 ```bash
 npm start
 ```
 
-Después abre:
+o
 
-http://127.0.0.1:3000
-
-## 6. Usuarios de prueba de la base entregada
-
-Cliente:
-
-- Usuario: `1001234567`
-- Contraseña original: `123456`
-
-Otro cliente:
-
-- Usuario: `1034778999`
-- Contraseña original: `santi123`
-
-Empleado/veterinario:
-
-- Usuario: `12345678`
-- Contraseña original: `123456`
-
-### Seguridad de contraseñas
-
-La base original contiene contraseñas en texto plano. Para no perder compatibilidad, TurnoPet Node permite iniciar sesión con esas contraseñas antiguas y, después de un inicio de sesión correcto, las convierte automáticamente a bcrypt.
-
-Los nuevos registros se almacenan directamente con bcrypt.
-
-## 7. Estructura
-
-```text
-turnopet_node/
-├── config/
-│   └── database.js
-├── middleware/
-│   └── auth.js
-├── models/
-│   └── index.js
-├── public/
-│   └── img/
-│       └── logo_turnopet.png
-├── routes/
-│   └── index.js
-├── utils/
-│   └── helpers.js
-├── views/
-│   ├── base.html
-│   ├── login.html
-│   ├── registro.html
-│   ├── 404.html
-│   ├── cliente/
-│   └── doctor/
-├── .env.example
-├── package.json
-├── server.js
-└── veterinaria2_0.sql
+```bash
+node server.js
 ```
 
-## 8. Qué se migró
+---
 
-### Autenticación
+## Base de datos
 
-- Login de clientes.
-- Login de empleados/veterinarios.
-- Sesiones con `express-session`.
-- Control de acceso por rol.
-- Logout.
-- Registro de clientes.
-- Migración progresiva de contraseñas antiguas a bcrypt.
+La base de datos permite gestionar:
 
-### Cliente
+- Usuarios
+- Clientes
+- Veterinarios
+- Recepcionistas
+- Mascotas
+- Citas
+- Historiales clínicos
 
-- Dashboard.
-- Registro de mascotas.
-- Listado de mascotas.
-- Edición de mascotas.
-- Eliminación de mascotas.
-- Perfil.
-- Solicitud de citas.
-- Listado de citas.
-- Cancelación de citas.
+Toda la información se encuentra estructurada para garantizar la correcta relación entre pacientes, propietarios y profesionales veterinarios.
 
-### Veterinario
+---
 
-- Dashboard.
-- Panel de control.
-- Búsqueda por radicado.
-- Atención de citas.
-- Creación de historial clínico.
-- Consulta de historiales por cédula/mascota.
-- Consulta de historiales por radicado.
+## Documentación
 
-### Base de datos
+La documentación funcional y técnica completa del proyecto se encuentra disponible en:
 
-Los modelos Sequelize corresponden a:
+**docs/turnopet_documentacion.docx**
 
-- `clientes`
-- `empleados`
-- `usuarios_clientes`
-- `usuarios_empleados`
-- `mascotas`
-- `citas`
-- `historial_clinico`
+Incluye:
 
-No se utiliza `sequelize.sync()` porque la base ya existe y contiene datos reales.
+- Planteamiento del problema.
+- Objetivos generales y específicos.
+- Requisitos funcionales.
+- Requisitos no funcionales.
+- Casos de uso.
+- Diagramas UML.
+- Modelo de datos.
+- Arquitectura del sistema.
+- Validación de funcionalidades.
 
-## 9. Equivalencias Flask → Node
+---
 
-| Flask | Node.js |
-|---|---|
-| Flask | Express |
-| SQLAlchemy | Sequelize |
-| Jinja2 | Nunjucks |
-| `render_template()` | `res.render()` |
-| `request.form` | `req.body` |
-| `request.args` | `req.query` |
-| `session` | `req.session` |
-| `flash()` | middleware de flash en sesión |
-| `url_for()` | helper `url_for()` |
-| `@login_required` | middleware `loginRequired()` |
-| `app.route()` | `app.get()/app.post()` |
+## Evolución del proyecto
 
-## 10. Importante
+TurnoPet tuvo una primera implementación desarrollada en Flask (Python) durante las etapas iniciales del proyecto. Posteriormente fue migrado a Node.js y Express.js para facilitar el mantenimiento y la evolución de la plataforma utilizando JavaScript de manera unificada en el frontend y backend.
 
-No cambies el nombre de la base:
+---
 
-```text
-veterinaria2.0
-```
+## Futuras mejoras
 
-Si MariaDB está usando otro puerto, cambia `DB_PORT`.
+- Recordatorios automáticos de citas programadas.
+- Recuperación de contraseña mediante correo electrónico.
+- Dashboard administrativo con métricas e indicadores.
+- Gestión de vacunación y tratamientos.
+- Historial médico avanzado con adjuntos.
+- API REST para integraciones futuras.
 
-Si tienes problemas con el inicio de sesión, primero revisa la conexión a MariaDB en la consola de Node. El servidor debe mostrar:
+---
 
-```text
-✓ Conectado a MariaDB: veterinaria2.0
-✓ TurnoPet Node ejecutándose en http://127.0.0.1:3000
-```
+## Autores
+
+- Johann Santiago Fajardo
+- Helmer Castiblanco
+- Diana Cabrera
+
+Proyecto académico desarrollado para la Universidad ECCI.
+
+---
+
+## Licencia
+
+Este proyecto fue desarrollado con fines académicos y de aprendizaje.
